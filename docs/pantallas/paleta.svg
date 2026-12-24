@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-label="Paleta de color" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="6" y="6" width="138" height="66" rx="6" fill="#F4F1EA" stroke="#00000022"/><text x="8" y="90" font-size="12" font-weight="600" fill="#1b1b1b">fondo</text><text x="8" y="106" font-size="11.5" fill="#555">#F4F1EA</text>
+<rect x="156" y="6" width="138" height="66" rx="6" fill="#E4EAE7" stroke="#00000022"/><text x="158" y="90" font-size="12" font-weight="600" fill="#1b1b1b">superficie</text><text x="158" y="106" font-size="11.5" fill="#555">#E4EAE7</text>
+<rect x="306" y="6" width="138" height="66" rx="6" fill="#D6E0DC" stroke="#00000022"/><text x="308" y="90" font-size="12" font-weight="600" fill="#1b1b1b">superficie-2</text><text x="308" y="106" font-size="11.5" fill="#555">#D6E0DC</text>
+<rect x="456" y="6" width="138" height="66" rx="6" fill="#101A1C" stroke="#00000022"/><text x="458" y="90" font-size="12" font-weight="600" fill="#1b1b1b">tinta</text><text x="458" y="106" font-size="11.5" fill="#555">#101A1C</text>
+<rect x="606" y="6" width="138" height="66" rx="6" fill="#4C5C5E" stroke="#00000022"/><text x="608" y="90" font-size="12" font-weight="600" fill="#1b1b1b">tinta-suave</text><text x="608" y="106" font-size="11.5" fill="#555">#4C5C5E</text>
+<rect x="756" y="6" width="138" height="66" rx="6" fill="#CCD8D5" stroke="#00000022"/><text x="758" y="90" font-size="12" font-weight="600" fill="#1b1b1b">línea</text><text x="758" y="106" font-size="11.5" fill="#555">#CCD8D5</text>
+<rect x="6" y="124" width="138" height="66" rx="6" fill="#7C8E8E" stroke="#00000022"/><text x="8" y="208" font-size="12" font-weight="600" fill="#1b1b1b">borde-control</text><text x="8" y="224" font-size="11.5" fill="#555">#7C8E8E</text>
+<rect x="156" y="124" width="138" height="66" rx="6" fill="#0E6E78" stroke="#00000022"/><text x="158" y="208" font-size="12" font-weight="600" fill="#1b1b1b">acento</text><text x="158" y="224" font-size="11.5" fill="#555">#0E6E78</text>
+<rect x="306" y="124" width="138" height="66" rx="6" fill="#C8763A" stroke="#00000022"/><text x="308" y="208" font-size="12" font-weight="600" fill="#1b1b1b">acento-2</text><text x="308" y="224" font-size="11.5" fill="#555">#C8763A</text>
+</svg>
