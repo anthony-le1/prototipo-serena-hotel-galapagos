@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serena — Lodge y mesa en Galápagos</title>
+<meta name="claude:search" content="Prototipo de sitio y panel para un lodge con restaurante: habitaciones, excursiones, reservas y agente de WhatsApp de demostración. Portada de playa con iguanas.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;700;800&display=swap">
+<script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true">
+  <div class="sky day"></div>
+  <div class="sky dusk" id="skyDusk"></div>
+  <div class="far" id="bgFar"><svg viewBox="0 0 1600 360" fill="none" stroke="#9FB6B2" stroke-width="1" opacity=".8">
+    <path d="M0 360L180 240q90-60 190 10l150 100M520 360l180-140q80-56 170 6l170 134M1040 360l150-120q90-62 180 8l230 112"/>
+  </svg></div>
+  <div class="near" id="bgNear"><svg viewBox="0 0 1600 180" fill="none" stroke="#7C8E8E" stroke-width="1.1" opacity=".55">
+    <path d="M0 120q120 24 240 0t240 0 240 0 240 0 240 0 240 0"/>
+    <path d="M0 150q120 24 240 0t240 0 240 0 240 0 240 0 240 0" opacity=".7"/>
+  </svg></div>
+  <div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-7h18v7M3 18v2M21 18v2M3 11V7h7v4"/><circle cx="14.5" cy="9" r="1.6"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 17l2 4h14l2-4zM12 3v14M12 6l6 9M12 6L6 15"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3"/><path d="M12 3v3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Serena</a>
+    <nav class="navl" id="navl" aria-label="Secciones">
+      <a href="#lodge">El lodge</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#recorrido">El recorrido</a>
+    </nav>
+    <div class="vswitch" role="tablist" aria-label="Cambiar de vista">
+      <button role="tab" id="t-site" aria-selected="true" aria-controls="v-site">Sitio</button>
+      <button role="tab" id="t-app" aria-selected="false" aria-controls="v-app">Panel</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ SITIO ══════════════════════ -->
+<main id="v-site" class="view active" role="tabpanel" aria-labelledby="t-site">
+
+  <section class="hero cov cov-a cov-top go" style="--tint:8,28,32">
+    <div class="hero-media">
+      <img class="hero-img" src="img/hero.webp" alt="Costa de Galápagos con iguanas marinas y mar turquesa">
+    </div>
+    <div class="hero-overlay" aria-hidden="true" style="background:linear-gradient(95deg,rgba(8,28,32,.62) 0%,rgba(8,28,32,.3) 42%,rgba(8,28,32,0) 70%),linear-gradient(180deg,rgba(8,28,32,.7) 0%,rgba(8,28,32,.18) 40%,rgba(8,28,32,0) 62%),linear-gradient(0deg,rgba(8,28,32,.84) 0%,rgba(8,28,32,.25) 34%,rgba(8,28,32,0) 62%)"></div>
+    <div class="wrap cv">
+      <div class="cv-copy"><h1 class="cv-h"><span class="ln"><i style="--i:0">Despierta frente</i></span><span class="ln"><i style="--i:1">al <b>mar.</b></i></span></h1><p class="cv-p">Doce habitaciones, una bahía y una sola mesa larga.</p></div>
+      <aside class="cv-card" aria-label="Elige tu habitación"><p class="cv-k">Tu estadía</p><h2 class="cv-t">Elige tu habitación</h2><div class="cv-rows"><button type="button" class="cv-row" data-opts="Suite terraza|Vista al mar|Familiar" data-prices="320|240|290" aria-label="Cambiar habitación"><span>Habitación</span><span class="v" aria-live="polite">Suite terraza</span></button><button type="button" class="cv-row" data-opts="14 dic|15 dic|16 dic" aria-label="Cambiar llegada"><span>Llegada</span><span class="v" aria-live="polite">14 dic</span></button><button type="button" class="cv-row" data-opts="2|3|4|5" aria-label="Cambiar noches"><span>Noches</span><span class="v" aria-live="polite">2</span></button></div><div class="cv-pr"><b>$320</b><span>la noche</span></div><a class="cv-btn" href="#reserva">Reservar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
+    </div>
+  </section>
+
+  <section class="band" id="lodge">
+    <div class="wrap">
+      <div class="g12" style="margin-bottom:56px">
+        <div class="c6"><p class="eyebrow rv">El lodge</p><h2 class="rv" style="margin-top:20px">Dormir, navegar y comer, en el mismo registro</h2></div>
+        <div class="c5 off1 rv" style="align-self:end"><p class="small soft">La habitación decide el cupo de la lancha y el cubierto en la mesa. Un solo dato, tres consecuencias.</p></div>
+      </div>
+      <div class="cards">
+        <article class="card rv">
+          <div class="frame"><img src="img/c1.webp" alt="Atardecer en la playa con un lobo marino" loading="lazy"></div>
+          <span class="idx">01</span><h3>Habitaciones</h3>
+          <p>Doce cuartos frente al mar, con media pensión incluida y cambio de turno de limpieza coordinado con las salidas.</p>
+          <div class="meta"><span class="tag on">desde $240</span><span class="xs soft mono">2 noches mínimo</span></div>
+        </article>
+        <article class="card rv">
+          <div class="frame"><img src="img/c2.webp" alt="Lobo marino sobre las rocas junto al oleaje" loading="lazy"></div>
+          <span class="idx">02</span><h3>Excursiones</h3>
+          <p>Cuatro salidas con cupo por embarcación. Si el parque reduce el aforo del sitio, el sistema recorta el cupo solo.</p>
+          <div class="meta"><span class="tag ring">12 plazas</span><span class="xs soft mono">guía certificado</span></div>
+        </article>
+        <article class="card rv">
+          <div class="frame"><img src="img/c3.webp" alt="Iguanas marinas descansando en la arena" loading="lazy"></div>
+          <span class="idx">03</span><h3>La mesa</h3>
+          <p>Un solo servicio por turno, con los cubiertos calculados desde las habitaciones ocupadas y las salidas del día.</p>
+          <div class="meta"><span class="tag hot">tres turnos</span><span class="xs soft mono">pesca del día</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ══ El recorrido: la estadía, de la llegada a la partida ══ -->
+  <section class="acts" id="recorrido" aria-label="Recorrido de la estadía">
+    <div class="acts-sticky">
+      <div class="actprog"><i id="actProg"></i></div>
+      <div class="scene" id="scene" role="img" aria-label="La bahía y el lodge a lo largo de una estadía de cuatro días">
+        <svg viewBox="0 0 1200 800" fill="none">
+          <g id="scSea"></g>
+          <g id="scIsla"></g>
+          <g id="scLodge"></g>
+          <g id="scRuta"></g>
+          <g id="scBarco"></g>
+        </svg>
+      </div>
+      <div class="hud">
+        <div class="wrap">
+          <div class="day"><small>Día de la estadía</small><span id="scDay">1</span></div>
+          <div class="fases" id="scFases"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acts-track">
+      <article class="act"><div class="wrap"><div class="copy">
+        <span class="n">Primer acto</span><h3>La llegada</h3>
+        <p>La lancha entra a la bahía con los huéspedes del día y el sistema abre sus cuentas: habitación, excursiones contratadas y restricciones de comida.</p>
+        <div class="mt"><span class="tag ring">Día 1</span><span class="tag">8 huéspedes</span></div>
+      </div></div></article>
+
+      <article class="act"><div class="wrap"><div class="copy">
+        <span class="n">Segundo acto</span><h3>El lodge se enciende</h3>
+        <p>Cada habitación asignada enciende su luz en el rack. Lo que está ocupado no se puede vender dos veces, por más que entre una llamada.</p>
+        <div class="mt"><span class="tag on">9 de 12 ocupadas</span><span class="tag">rack único</span></div>
+      </div></div></article>
+
+      <article class="act"><div class="wrap"><div class="copy">
+        <span class="n">Tercer acto</span><h3>La salida</h3>
+        <p>La ruta de buceo se arma con los cupos de la embarcación. El guía sale con la lista cerrada y el comedor ya sabe cuántos vuelven a almorzar.</p>
+        <div class="mt"><span class="tag on">12 plazas</span><span class="tag hot">cupo lleno</span></div>
+      </div></div></article>
+
+      <article class="act"><div class="wrap"><div class="copy">
+        <span class="n">Cuarto acto</span><h3>La mesa</h3>
+        <p>Al caer el sol se sirve el único turno largo. Los cubiertos salieron del rack, no de una estimación del cocinero.</p>
+        <div class="mt"><span class="tag on">26 cubiertos</span><span class="tag">media pensión</span></div>
+      </div></div></article>
+
+      <article class="act"><div class="wrap"><div class="copy">
+        <span class="n">Quinto acto</span><h3>La partida</h3>
+        <p>La cuenta cierra con habitación, excursiones y consumos en un solo documento, y la habitación vuelve al rack para el turno siguiente.</p>
+        <div class="mt"><span class="tag on">Día 4</span><span class="tag">cuenta cerrada</span></div>
+      </div></div></article>
+    </div>
+  </section>
+
+  <section class="band" id="reserva" style="background:var(--surface);border-top:1px solid var(--line)">
+    <div class="wrap g12">
+      <div class="c5 stack-l">
+        <p class="eyebrow rv">Reserva</p>
+        <h2 class="rv">Tres pasos y la habitación queda tomada</h2>
+        <p class="lead rv">El mismo rack que usa la recepción. Si la habitación no se libera a tiempo, esa fecha no aparece.</p>
+        <div class="row wr rv" style="gap:1.5rem">
+          <span class="tag on">Confirmación inmediata</span>
+          <span class="tag ring">Media pensión incluida</span>
+        </div>
+      </div>
+      <div class="c6 off1 rv">
+        <div class="book">
+          <div class="book-h">
+            <span class="xs soft" style="letter-spacing:.16em;text-transform:uppercase">Nueva estadía</span>
+            <span class="bs" id="bs" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          </div>
+          <div class="book-b" id="bookBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <span class="logo">Serena</span>
+          <p class="small soft" style="margin-top:16px;max-width:34ch">Prototipo interactivo de sistema para lodge con restaurante. Marca, habitaciones, huéspedes y cifras ficticias, creados para demostración comercial.</p>
+        </div>
+        <div><h4>Estadía</h4><ul>
+          <li><a class="quiet" href="#lodge">Habitaciones</a></li>
+          <li><a class="quiet" href="#lodge">Excursiones</a></li>
+          <li><a class="quiet" href="#reserva">Reservar</a></li></ul></div>
+        <div><h4>Operación</h4><ul>
+          <li><a class="quiet" href="#" data-go="dash">Panel del lodge</a></li>
+          <li><a class="quiet" href="#" data-go="rack">Rack de habitaciones</a></li>
+          <li><a class="quiet" href="#" data-go="mesa">La mesa</a></li></ul></div>
+        <div><h4>Contacto</h4><ul><li>Galápagos, Ecuador</li><li>hola@serena.demo</li><li>+593 00 000 0000</li></ul></div>
+      </div>
+      <div class="colofon">
+        <span>Prototipo · diciembre 2026</span>
+        <span>Paleta: arena y turquesa</span>
+        <span>Playfair Display · Inter</span>
+        <span style="margin-left:auto">Sin datos reales de huéspedes</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ══════════════════════ PANEL ══════════════════════ -->
+<div id="v-app" class="view" role="tabpanel" aria-labelledby="t-app">
+<div class="app">
+  <aside class="side" aria-label="Módulos">
+    <div class="grp">Alojamiento</div>
+    <button class="mi" data-m="dash" aria-current="page"><svg><use href="#i-grid"/></svg> Resumen</button>
+    <button class="mi" data-m="reservas"><svg><use href="#i-book"/></svg> Reservas <span class="c" id="cRes">0</span></button>
+    <button class="mi" data-m="rack"><svg><use href="#i-bed"/></svg> Rack</button>
+    <div class="grp">Operación</div>
+    <button class="mi" data-m="exp"><svg><use href="#i-boat"/></svg> Excursiones <span class="c" id="cExp">0</span></button>
+    <button class="mi" data-m="mesa"><svg><use href="#i-plate"/></svg> La mesa</button>
+    <div class="grp">Sistema</div>
+    <button class="mi" data-m="cfg"><svg><use href="#i-gear"/></svg> Configuración</button>
+  </aside>
+
+  <section class="main">
+
+    <div class="mod active" id="m-dash">
+      <div class="ph">
+        <div><h2>El lodge hoy</h2><div class="sub">Miércoles 9 de diciembre · 12 habitaciones · 1 embarcación</div></div>
+        <div class="acts2">
+          <button class="btn btn-2 btn-s" data-goto="rack">Ver el rack</button>
+          <button class="btn btn-1 btn-s" data-newres>Nueva reserva</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Ocupación</div><div class="v" id="kOcc">—</div><div class="d">meta 80%</div><div class="meter"><i id="kOccBar" style="width:0"></i></div></div>
+        <div class="kpi"><div class="l">Tarifa media</div><div class="v">$268</div><div class="d">media pensión incluida</div></div>
+        <div class="kpi"><div class="l">Llegadas de hoy</div><div class="v" id="kIn">—</div><div class="d">2 salidas por la tarde</div></div>
+        <div class="kpi"><div class="l">Cubiertos de la cena</div><div class="v" id="kCub">—</div><div class="d">desde el rack, no estimados</div></div>
+      </div>
+      <div class="cols2" style="margin-top:var(--gut)">
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Movimientos del día</h3><div class="acts2"><span class="tag on">En vivo</span></div></header>
+          <table><thead><tr><th>Hora</th><th>Huésped</th><th>Habitación</th><th>Movimiento</th></tr></thead>
+          <tbody id="tbMov"></tbody></table>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1.125rem">Requiere atención</h3></header>
+          <div class="pad">
+            <div class="dl"><dt>Excursión</dt><dd>Buceo en Kicker Rock con cupo lleno y dos huéspedes en espera.</dd></div>
+            <div class="dl"><dt>Habitación</dt><dd>La 07 sale a las 11:00 y entra a las 14:00: limpieza en tres horas.</dd></div>
+            <div class="dl"><dt>Mesa</dt><dd>Dos huéspedes con restricción de mariscos en el turno de las 19:30.</dd></div>
+            <div class="dl" style="border-bottom:0"><dt>Clima</dt><dd>Oleaje alto previsto para el viernes: revisar la salida de la mañana.</dd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod" id="m-reservas">
+      <div class="ph">
+        <div><h2>Reservas</h2><div class="sub">Clic en una reserva para abrir su ficha</div></div>
+        <div class="acts2">
+          <input class="srch" id="qRes" placeholder="Buscar por huésped" aria-label="Buscar reserva">
+          <button class="btn btn-1 btn-s" data-newres>Nueva reserva</button>
+        </div>
+      </div>
+      <div class="box"><table>
+        <thead><tr><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Noches</th><th>Pensión</th><th>Estado</th></tr></thead>
+        <tbody id="tbRes"></tbody></table></div>
+    </div>
+
+    <div class="mod" id="m-rack">
+      <div class="ph">
+        <div><h2>Rack de habitaciones</h2><div class="sub">Clic en una celda para alternar libre, reservada, ocupada y bloqueada</div></div>
+        <div class="acts2">
+          <span class="tag on" id="rackFree">—</span>
+          <button class="btn btn-2 btn-s" id="bClearRack">Liberar todo</button>
+        </div>
+      </div>
+      <div class="box"><div class="pad">
+        <div class="rack"><div class="rack-grid" id="rack"></div></div>
+        <div class="row wr" style="margin-top:28px;gap:1.75rem">
+          <span class="tag ring">Libre</span>
+          <span class="tag on">Ocupada o reservada</span>
+          <span class="tag sq">Bloqueada</span>
+          <span class="xs soft" style="margin-left:auto">El estado se lee por relleno, borde y texto, no solo por color</span>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="mod" id="m-exp">
+      <div class="ph">
+        <div><h2>Excursiones</h2><div class="sub">Clic en una plaza para sumar o restar del cupo de la embarcación</div></div>
+        <div class="acts2"><span class="tag hot" id="expFull">—</span></div>
+      </div>
+      <div class="box"><div class="pad exp" id="expList"></div></div>
+    </div>
+
+    <div class="mod" id="m-mesa">
+      <div class="ph">
+        <div><h2>La mesa</h2><div class="sub">Los cubiertos salen del rack y de las salidas del día</div></div>
+        <div class="acts2"><button class="btn btn-1 btn-s" data-note="Comanda de cocina enviada con los cubiertos del turno">Enviar a cocina</button></div>
+      </div>
+      <div class="turno" id="turnos"></div>
+      <div class="box" style="margin-top:var(--gut)">
+        <header><h3 style="font-size:1rem">Restricciones registradas</h3></header>
+        <table><thead><tr><th>Huésped</th><th>Habitación</th><th>Restricción</th><th>Turno</th></tr></thead>
+        <tbody id="tbDieta"></tbody></table>
+      </div>
+    </div>
+
+    <div class="mod" id="m-cfg">
+      <div class="ph">
+        <div><h2>Configuración</h2><div class="sub">Tokens del sistema, integraciones y hoja de ruta 3D</div></div>
+      </div>
+      <div class="cols2">
+        <div class="box">
+          <header><h3 style="font-size:1rem">Tokens de diseño · arena y turquesa</h3></header>
+          <div class="pad">
+            <div class="tok" id="tok"></div>
+            <p class="small soft" style="margin-top:20px">Comparte retícula, escala tipográfica, radios de 2 px y movimiento con los otros cuatro prototipos. Cambian la paleta, la ilustración y el recorrido del rubro.</p>
+          </div>
+        </div>
+        <div class="box">
+          <header><h3 style="font-size:1rem">Integraciones y módulos</h3></header>
+          <div class="pad" id="sws" style="padding-block:4px"></div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:var(--gut)">
+        <header><h3 style="font-size:1rem">Escalamiento a 3D</h3></header>
+        <div class="pad g12">
+          <div class="c4"><h4>Fase 1 · actual</h4><p class="small soft" style="margin-top:8px">Bahía y lodge en SVG con la estadía atada al scroll.</p></div>
+          <div class="c4"><h4>Fase 2</h4><p class="small soft" style="margin-top:8px">Maqueta del lodge en glTF para elegir habitación viendo la vista real desde cada terraza.</p></div>
+          <div class="c4"><h4>Fase 3</h4><p class="small soft" style="margin-top:8px">Recorrido submarino de los puntos de buceo con los cupos del día.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT">
+  <header><h3 id="dwT" style="font-size:1.25rem">Detalle</h3><button class="quiet" id="dwX" style="margin-left:auto;font-size:1.125rem" aria-label="Cerrar">✕</button></header>
+  <div class="body" id="dwB"></div>
+  <footer id="dwF"></footer>
+</aside>
+<div class="notes" id="notes" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="js/app.js"></script>
+<script src="js/portada-opciones.js"></script>
+<script src="js/portada-animada.js"></script><script src="js/agente-whatsapp.js"></script></body>
+</html>
