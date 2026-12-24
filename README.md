@@ -16,6 +16,11 @@ Sistema web para lodges: **sitio público con reservas**, **panel de operación*
 
 - [Base de datos](docs/BASE-DE-DATOS.md): tablas, reglas, permisos y funciones
 - [Decisiones](docs/DECISIONES.md): qué se propone, por qué y qué falta preguntar
+- [Seguridad](docs/SEGURIDAD.md): aislamiento, auditoría, respaldos e incidentes
+- [Cumplimiento](docs/CUMPLIMIENTO.md): datos personales, obligaciones y lista previa a la primera venta
+- [IA](docs/IA.md): qué puede hacer un modelo, qué no y qué exige activarlo
+- [Contrato, borrador](docs/legal/CONTRATO-BORRADOR.md): para revisar con un abogado
+- [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
 
 ## Qué resuelve
@@ -420,7 +425,9 @@ stateDiagram-v2
 - Nunca se guardan números de tarjeta: el pago lo procesa la pasarela.
 - Consentimiento separado por finalidad y sin marcar por defecto, según la Ley Orgánica de Protección de Datos Personales.
 
-Esto es una guía técnica, no asesoría legal.
+**Inteligencia artificial:** apagada por defecto. Se activa por escrito, después de evaluar riesgos.
+
+El detalle está en [Seguridad](docs/SEGURIDAD.md), [Cumplimiento](docs/CUMPLIMIENTO.md) e [IA](docs/IA.md). Es una guía técnica, no asesoría legal.
 
 ## Ambientes y costos
 
