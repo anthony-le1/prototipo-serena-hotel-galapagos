@@ -23,6 +23,8 @@ Sistema web para lodges: **sitio público con reservas**, **panel de operación*
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
 
+**Alcance sin definir.** Puede venderse como página web, como web con agente de WhatsApp o como sistema con panel. Este README describe el alcance completo; los [niveles](docs/CUMPLIMIENTO.md) indican qué cambia.
+
 ## Qué resuelve
 
 La habitación, la lancha y la cena se coordinan en tres cuadernos distintos, y un cambio en uno no llega a los otros.
