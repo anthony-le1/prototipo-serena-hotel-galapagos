@@ -26,6 +26,10 @@
 
 - Cierre de S0: confirmar la CI en verde en GitHub después del primer push.
 
+## Antes de producción 🔒
+
+- [ ] Completar la [lista obligatoria de seguridad](ANTES-DE-PRODUCCION.md), incluido activar Dependabot. Sin ella no se cargan datos reales.
+
 ## Siguiente ⏭️
 
 - **S1 · Acceso** (cuando Anthony lo pida): login, bloqueo tras 3 intentos, dos pasos (TOTP) con `aal2` en `mi_negocio()`, recuperación de contraseña, invitación de usuarios y auditoría desde funciones. Se reutiliza de GymOS.
